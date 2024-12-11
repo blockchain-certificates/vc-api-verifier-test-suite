@@ -6,8 +6,9 @@ import {
   testBadRequestError
 } from './helpers.js';
 import {BlockcertsImplementation} from '../dev/index.js';
+// eslint-disable-next-line
+import blockcertsVector from './vectors/ethereum-sepolia-v3.json' with {type: 'json'};
 import chai from 'chai';
-import {ed25519Vector} from './vectors.js';
 import {filterByTag} from 'vc-test-suite-implementations';
 import {klona} from 'klona';
 
@@ -40,7 +41,7 @@ describe('Verify Credential - Data Integrity', function() {
     const verifier = verifiers.find(
       verifier => verifier.tags.has(tag));
     describe(verifierName, function() {
-      const validVc = ed25519Vector;
+      const validVc = blockcertsVector;
       it('MUST verify a valid VC.', async function() {
         // this tells the test report which cell in the interop matrix
         // the result goes in
