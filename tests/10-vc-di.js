@@ -5,6 +5,7 @@ import {
   createRequestBody,
   testBadRequestError
 } from './helpers.js';
+import {BlockcertsImplementation} from '../dev/index.js';
 import chai from 'chai';
 import {ed25519Vector} from './vectors.js';
 import {filterByTag} from 'vc-test-suite-implementations';
@@ -16,7 +17,11 @@ const tag = 'vc-api';
 // only use implementations with `vc-api` verifiers.
 const {
   match: matchingVerifiers
-} = filterByTag({property: 'verifiers', tags: [tag]});
+} = filterByTag({
+  implementations: BlockcertsImplementation,
+  property: 'verifiers',
+  tags: [tag]
+});
 
 describe('Verify Credential - Data Integrity', function() {
   const summaries = new Set();

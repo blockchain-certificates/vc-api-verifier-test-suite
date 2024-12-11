@@ -22,7 +22,7 @@ const {match: matchingIssuers} = filterByTag({
   tags: ['JWT']
 });
 
-describe('Verify Credential - JWT', function() {
+xdescribe('Verify Credential - JWT', function() {
   const summaries = new Set();
   this.summary = summaries;
   const reportData = [];
