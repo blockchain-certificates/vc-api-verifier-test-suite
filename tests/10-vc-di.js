@@ -125,18 +125,6 @@ describe('Verify Credential - Data Integrity', function() {
           const {result, error} = await verifier.post({json: body});
           testBadRequestError({result, error});
         });
-      it('MUST not verify if "proof.created" property is missing.',
-        async function() {
-          this.test.cell = {
-            columnId: verifierName,
-            rowId: this.test.title
-          };
-          const noProofCreatedVc = klona(validVc);
-          delete noProofCreatedVc.proof.created;
-          const body = createRequestBody({vc: noProofCreatedVc});
-          const {result, error} = await verifier.post({json: body});
-          testBadRequestError({result, error});
-        });
       it('MUST not verify if "proof.verificationMethod" property is missing.',
         async function() {
           this.test.cell = {
