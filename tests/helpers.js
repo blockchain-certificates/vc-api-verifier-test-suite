@@ -26,6 +26,16 @@ export function createRequestBody({vc}) {
   return body;
 }
 
+export function createPresentationRequestBody({vp}) {
+  const body = {
+    verifiablePresentation: vp,
+    options: {
+      checks: ['proof'],
+    }
+  };
+  return body;
+}
+
 /**
  * Creates an initial Vc using the issuer endpoint.
  *

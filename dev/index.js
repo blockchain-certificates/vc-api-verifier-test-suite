@@ -7,6 +7,11 @@ export const BlockcertsConfig = {
     id: 'http://localhost:9000',
     endpoint: 'http://localhost:9000/credentials/verify',
     tags: ['vc-api']
+  }],
+  presentationVerifiers: [{
+    id: 'http://localhost:9000',
+    endpoint: 'http://localhost:9000/presentations/verify',
+    tags: ['vc-api']
   }]
 };
 
